@@ -103,16 +103,15 @@ extension Set where Element == String {
     ]
 
     /// All `VHDL` reserved words including the `VHDL` signal types.
-    @inlinable public static var vhdlAllReservedWords: Set<String> {
-        Self.vhdlSignalTypes.union(Self.vhdlReservedWords)
-    }
+    public static let vhdlAllReservedWords: Set<String> = Self.vhdlSignalTypes.union(
+        Self.vhdlReservedWords
+    )
 
     /// All operators supported in `VHDL`.
-    @inlinable public static var vhdlOperations: Set<String> {
+    public static let vhdlOperations: Set<String> =
         Set([
             ">", "<", "<=", ">=", "=", "/=", "+", "-", "/", "*",
         ])
         .union(Set<String>.vhdlBooleanBinaryOperations)
-    }
 
 }
